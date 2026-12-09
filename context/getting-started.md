@@ -13,6 +13,8 @@ cargo add --manifest-path bake/Cargo.toml bake-agent-context
 cargo bake --regenerate
 ```
 
+In `bake/Cargo.toml`, prefix the requirement `cargo add` writes with `>=`, an open-ended minimum, so that the task package and the task libraries it links keep resolving to one copy of each. Projects that depend on `base-project` already link `bake-agent-context` through it and do not need to add it.
+
 Regeneration links the dependency's task registrations while preserving your task source; no manual import is needed.
 
 ## Install dependency context

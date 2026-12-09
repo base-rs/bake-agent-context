@@ -45,9 +45,6 @@ version = "0.1.0"
 dependencies = [
  "bake",
  "bake-agent-context",
- "bake-cargo",
- "bake-license",
- "bake-releases",
  "base-project",
  "tempfile",
 ]

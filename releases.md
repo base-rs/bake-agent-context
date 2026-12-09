@@ -1,5 +1,10 @@
 # Releases
 
+## Unreleased
+
+- Accept any `bake` from 0.20, without an upper bound, so that a task package and the task libraries it links keep resolving to one `bake` when a new major version is released, rather than registering tasks with two.
+- Recommend an open-ended minimum requirement when adding `bake-agent-context` to a task package, and note that projects using `base-project` already link it.
+
 ## v0.4.6
 
 - Install the Bake launcher from the `cargo-bake` package in the getting started guide, instead of the retired `socketry-cargo-bake`.
