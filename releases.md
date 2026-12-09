@@ -1,6 +1,6 @@
 # Releases
 
-## Unreleased
+## v0.4.6
 
 - Install the Bake launcher from the `cargo-bake` package in the getting started guide, instead of the retired `socketry-cargo-bake`.
 
