@@ -4,10 +4,10 @@ This guide shows how to add Bake Agent Context tasks to a Rust project and insta
 
 ## Add the Bake tasks
 
-Bake tasks belong in your project's private `bake/` crate. Bootstrap the task package, add Bake Agent Context, and regenerate the task links:
+Bake tasks belong in your project's private `bake/` crate. Install the `cargo-bake` launcher, bootstrap the task package, add Bake Agent Context, and regenerate the task links. If you installed the launcher from `bake` 0.20 or `socketry-cargo-bake`, run `cargo uninstall bake` or `cargo uninstall socketry-cargo-bake` first; Cargo refuses to install a binary that another installed package provides.
 
 ```sh
-cargo install socketry-cargo-bake --locked
+cargo install cargo-bake --locked
 cargo bake --regenerate
 cargo add --manifest-path bake/Cargo.toml bake-agent-context
 cargo bake --regenerate
