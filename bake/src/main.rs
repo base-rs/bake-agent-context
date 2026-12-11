@@ -1,21 +1,10 @@
 // Released under the MIT License.
 // Copyright, 2026, by Samuel Williams.
 
-use bake::Registry;
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
-    report(Registry::discover().and_then(|registry| registry.run().map(|_| ())))
-}
-
-fn report(result: bake::Result<()>) -> ExitCode {
-    match result {
-        Ok(()) => ExitCode::SUCCESS,
-        Err(error) => {
-            eprintln!("bake: {error}");
-            ExitCode::FAILURE
-        }
-    }
+    bake::main()
 }
 
 #[path = "bake_generated_tasks/mod.rs"]
@@ -24,6 +13,7 @@ mod bake_generated_tasks;
 #[cfg(test)]
 mod tests {
     use super::*;
+    use bake::Registry;
     use std::ffi::OsString;
     use std::fs;
     #[cfg(unix)]
@@ -100,15 +90,6 @@ mod tests {
         .unwrap();
 
         directory
-    }
-
-    #[test]
-    fn reports_success_and_failure_exit_codes() {
-        assert_eq!(report(Ok(())), ExitCode::SUCCESS);
-        assert_eq!(
-            report(Err(bake::Error::new("task failed"))),
-            ExitCode::FAILURE
-        );
     }
 
     #[test]
