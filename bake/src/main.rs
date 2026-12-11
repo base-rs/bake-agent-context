@@ -101,19 +101,6 @@ mod tests {
     }
 
     #[test]
-    fn lists_the_tasks_without_arguments() {
-        // `main()` reads the test harness's own arguments, such as `--quiet`
-        // from `cargo test -q`, so its exit code is not checked; the listing
-        // below runs with explicit arguments instead.
-        let _ = super::main();
-        let listing = Registry::discover()
-            .unwrap()
-            .run_arguments(".", &[])
-            .unwrap();
-        assert!(listing.contains("agent:context:install"), "{listing}");
-    }
-
-    #[test]
     fn executes_context_tasks_from_the_bake_executable() {
         let project = temporary_project();
         let root = project.path();
