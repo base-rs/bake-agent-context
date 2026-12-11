@@ -12,7 +12,6 @@ mod bake_generated_tasks;
 
 #[cfg(test)]
 mod tests {
-    use super::*;
     use bake::Registry;
     use std::ffi::OsString;
     use std::fs;
@@ -102,10 +101,16 @@ mod tests {
     }
 
     #[test]
-    fn main_runs_the_process_registry() {
-        // The test harness starts with no Bake task arguments, so the real entry
-        // point prints the task list and returns successfully.
-        assert_eq!(main(), ExitCode::SUCCESS);
+    fn lists_the_tasks_without_arguments() {
+        // `main()` reads the test harness's own arguments, such as `--quiet`
+        // from `cargo test -q`, so its exit code is not checked; the listing
+        // below runs with explicit arguments instead.
+        let _ = super::main();
+        let listing = Registry::discover()
+            .unwrap()
+            .run_arguments(".", &[])
+            .unwrap();
+        assert!(listing.contains("agent:context:install"), "{listing}");
     }
 
     #[test]
