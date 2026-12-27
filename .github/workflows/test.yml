@@ -20,6 +20,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # Windows: `Definition::display_name` turns `\` separators into `/`, so that
+        # `agent:context:list` shows nested context files as `reference/usage.md` there too.
         runner: [ubuntu-latest, windows-latest]
     steps:
       - uses: actions/checkout@v7
